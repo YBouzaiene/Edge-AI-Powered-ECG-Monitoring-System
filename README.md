@@ -1,101 +1,102 @@
-﻿# Edge AI-Powered ECG Monitoring System
+# Edge AI-Powered ECG Monitoring System
 
-A real-time, portable ECG monitoring solution powered by Edge AI. This system filters ECG signals, detects anomalies, and provides visualization through a 7" touchscreen interface using a Raspberry Pi and a custom DSP-based board.
+A real-time, portable ECG monitoring solution built on **Edge AI**. The system acquires an ECG signal, filters it on a dedicated DSP board, classifies heartbeats with an on-device CNN, and displays the results on a 7" touchscreen driven by a Raspberry Pi 5.
 
----
+> Academic project in embedded systems and artificial intelligence (C/C++, Python), ENSI Tunisia, class of 2025.
 
-Video Demo :
-https://drive.google.com/drive/folders/1yti6jyNpjtF1IYLHnfJoG0vB7w5mRzdy?usp=drive_link
-
-
-##  Overview
-
-This project enables intelligent ECG monitoring using Edge AI technologies. The system:
-- Captures ECG signals via the AD8232 module and electrodes
-- Filters the signal in real-time 
-- Detects QRS complexes and rhythm anomalies
-- Displays live signal and health insights on a 7" touchscreen via the Raspberry Pi
+**Video demo:** [Google Drive](https://drive.google.com/drive/folders/1yti6jyNpjtF1IYLHnfJoG0vB7w5mRzdy?usp=drive_link)
 
 ---
 
-##  Key Features
+## Overview
 
--  **Real-Time Signal Processing**  
--  **Noise Filtering using IIR Filters**
--  **QRS Complex & Anomaly Detection**
--  **Edge AI Inference (Local Model)**
--  **Visualization Interface (PyQt5/Matplotlib)**
--  **SPI Communication (C on Raspberry Pi)**
--  **Offline Data Storage**
+Cardiovascular monitoring often relies on bulky equipment or cloud processing. This project brings the analysis to the edge. The system:
 
----
+- acquires the ECG signal with an **AD8232** module and electrodes,
+- filters it in real time on a **DSP board** (embedded C/C++),
+- detects QRS complexes and rhythm anomalies,
+- classifies each heartbeat with a **CNN** running locally,
+- displays the live signal and health indicators on a **7" touchscreen**.
 
-##  Requirements
+## Key Features
 
-### Raspberry Pi (Tested on Raspberry Pi 5)
+- Real-time signal acquisition and processing
+- Noise filtering with IIR filters
+- QRS complex detection, heart rate and RR interval computation
+- On-device inference (no cloud dependency)
+- Live visualization of raw and filtered signals with classification probabilities
+- SPI communication between the DSP board and the Raspberry Pi
+- Offline data storage (SQLite)
 
-- OS: Raspberry Pi OS 64-bit
-- Libraries:
-  ```text
-  numpy==1.26.4
-  scipy==1.13.0
-  matplotlib==3.8.4
-  pyqt5==5.15.10
-  spidev==3.6
-  joblib==1.4.2
-Display: 7" HD touchscreen (Luckfox v1.1)
+## System Architecture
 
-DSP-Based Board
-Developed by Shanon Technologies
+    [AD8232 ECG Sensor] --analog--> [DSP Board] --SPI--> [Raspberry Pi 5] --HDMI--> [7" Touchscreen]
 
-Performs real-time filtering using optimized embedded C
+| Stage | Role |
+|---|---|
+| AD8232 + electrodes | Analog ECG acquisition |
+| DSP board (Shanon Technologies) | Real-time filtering in optimized embedded C/C++ |
+| Raspberry Pi 5 | SPI reception, CNN inference, storage, user interface |
+| 7" touchscreen (Luckfox v1.1) | Live display of signal and results |
 
- Hardware Architecture
+## Dashboard
 
-[AD8232 ECG Sensor] --analog--> [DSP Board] --SPI--> [Raspberry Pi 5] --HDMI--> [7" Touchscreen]
+The interface shows the raw and filtered ECG side by side, with heart rate, RR interval, model status and per-class probabilities.
 
-ðŸ› ï¸ Installation
-Clone the repository
+![ECG monitoring dashboard](docs/images/dashboard.png)
 
-git clone https://github.com/07SAIF07/Edge-AI-Powered-ECG-Monitoring-System.git
-cd Edge-AI-Powered-ECG-Monitoring-System
-Install Python dependencies
+## AI Model
 
-pip install -r requirements.txt
-Compile C SPI driver
+- **Type:** 1D Convolutional Neural Network (CNN)
+- **Training data:** MIT-BIH Arrhythmia Database
+- **Task:** heartbeat classification and arrhythmia detection
+- **Classes:** Normal, Ventricular ectopic, Supraventricular ectopic, Fusion, Unknown / Noise
 
-cd spi_comm/
-make
+![CNN architecture](docs/images/cnn-architecture.png)
 
-Run the visualization app
+The network stacks three Conv1D blocks (64, 128 and 256 filters), each followed by Batch Normalization, ReLU, MaxPooling and Dropout, then Flatten, a Dense layer with L2 regularization (0.001) and a Softmax output.
 
-python3 main.py
+## Requirements
 
- Screenshots
+**Hardware:** Raspberry Pi 5 (Raspberry Pi OS 64-bit), 7" HD touchscreen (Luckfox v1.1), DSP board by Shanon Technologies, AD8232 module and electrodes.
 
-![Screenshot 2025-05-22 142011](https://github.com/user-attachments/assets/e8ac7e17-7887-4063-9346-f2b9abb326c3)
+**Software** (see `requirements.txt`): numpy 1.26.4, scipy 1.13.0, matplotlib 3.8.4, pyqt5 5.15.10, spidev 3.6, joblib 1.4.2.
 
- Model Details
+## Installation
 
-Type:  CNN 
-![2361 (1)](https://github.com/user-attachments/assets/197865c4-dfb8-4e10-a2d4-709cef086e42)
+    git clone https://github.com/YBouzaiene/Edge-AI-Powered-ECG-Monitoring-System.git
+    cd Edge-AI-Powered-ECG-Monitoring-System
+    pip install -r requirements.txt
+    cd spi_comm/ && make && cd ..
+    python3 main.py
 
-Trained on: MIT-BIH dataset
+## Project Structure
 
-Function: Detects arrhythmias and QRS intervals
+    SDW/                 Embedded / signal-processing resources
+    model_ai/            Trained CNN model
+    static/              Front-end assets
+    templates/           Interface templates
+    ecg_filterning.cpp   Real-time ECG filtering (C++)
+    db_table.py          Database schema
+    main.py              Application entry point
+    Commands.txt         Useful commands
+    requirements.txt     Python dependencies
+    docs/images/         README images
 
- Team
+## Project Presentation
 
--Saifeddine Brahmi
--Yassine Bouzaiene
--Taher Bouhlel
+Project presentation at ENSI with the team.
 
-Supervised by Prof. Dr Chiraz Zribi and Shanon Technologies .
-ENSI Tunisia â€“ Class of 2025 
+![Project presentation](docs/images/presentation.png)
 
- License
+## Team
+
+- Saifeddine Brahmi
+- Yassine Bouzaiene
+- Taher Bouhlel
+
+**Supervisor:** Mme Chiraz Zribi, ENSI Tunisia (class of 2025)
+
+## License
+
 This project is licensed under the MIT License.
-
-
-
-
