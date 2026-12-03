@@ -43,7 +43,6 @@ Cardiovascular monitoring often relies on bulky equipment or cloud processing. T
 
 The interface shows the raw and filtered ECG side by side, with heart rate, RR interval, model status and per-class probabilities.
 
-![ECG monitoring dashboard](docs/images/dashboard.png)
 
 ## AI Model
 
@@ -52,7 +51,6 @@ The interface shows the raw and filtered ECG side by side, with heart rate, RR i
 - **Task:** heartbeat classification and arrhythmia detection
 - **Classes:** Normal, Ventricular ectopic, Supraventricular ectopic, Fusion, Unknown / Noise
 
-![CNN architecture](docs/images/cnn-architecture.png)
 
 The network stacks three Conv1D blocks (64, 128 and 256 filters), each followed by Batch Normalization, ReLU, MaxPooling and Dropout, then Flatten, a Dense layer with L2 regularization (0.001) and a Softmax output.
 
