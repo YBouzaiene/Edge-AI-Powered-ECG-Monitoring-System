@@ -1,4 +1,4 @@
-# Edge AI-Powered ECG Monitoring System
+﻿# Edge AI-Powered ECG Monitoring System
 
 A real-time, portable ECG monitoring solution powered by Edge AI. This system filters ECG signals, detects anomalies, and provides visualization through a 7" touchscreen interface using a Raspberry Pi and a custom DSP-based board.
 
@@ -54,7 +54,7 @@ Performs real-time filtering using optimized embedded C
 
 [AD8232 ECG Sensor] --analog--> [DSP Board] --SPI--> [Raspberry Pi 5] --HDMI--> [7" Touchscreen]
 
-🛠️ Installation
+ðŸ› ï¸ Installation
 Clone the repository
 
 git clone https://github.com/07SAIF07/Edge-AI-Powered-ECG-Monitoring-System.git
@@ -91,7 +91,7 @@ Function: Detects arrhythmias and QRS intervals
 -Taher Bouhlel
 
 Supervised by Prof. Dr Chiraz Zribi and Shanon Technologies .
-ENSI Tunisia – Class of 2025 
+ENSI Tunisia â€“ Class of 2025 
 
  License
 This project is licensed under the MIT License.
