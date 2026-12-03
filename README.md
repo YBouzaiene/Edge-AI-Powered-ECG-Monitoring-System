@@ -8,7 +8,7 @@ Video Demo :
 https://drive.google.com/drive/folders/1yti6jyNpjtF1IYLHnfJoG0vB7w5mRzdy?usp=drive_link
 
 
-## 🩺 Overview
+##  Overview
 
 This project enables intelligent ECG monitoring using Edge AI technologies. The system:
 - Captures ECG signals via the AD8232 module and electrodes
@@ -18,19 +18,19 @@ This project enables intelligent ECG monitoring using Edge AI technologies. The 
 
 ---
 
-## 🧠 Key Features
+##  Key Features
 
-- 🕒 **Real-Time Signal Processing**  
-- 🧹 **Noise Filtering using IIR Filters**
-- 📈 **QRS Complex & Anomaly Detection**
-- 🧠 **Edge AI Inference (Local Model)**
-- 📊 **Visualization Interface (PyQt5/Matplotlib)**
-- 🔌 **SPI Communication (C on Raspberry Pi)**
-- 💾 **Offline Data Storage**
+-  **Real-Time Signal Processing**  
+-  **Noise Filtering using IIR Filters**
+-  **QRS Complex & Anomaly Detection**
+-  **Edge AI Inference (Local Model)**
+-  **Visualization Interface (PyQt5/Matplotlib)**
+-  **SPI Communication (C on Raspberry Pi)**
+-  **Offline Data Storage**
 
 ---
 
-## 📦 Requirements
+##  Requirements
 
 ### Raspberry Pi (Tested on Raspberry Pi 5)
 
@@ -50,7 +50,7 @@ Developed by Shanon Technologies
 
 Performs real-time filtering using optimized embedded C
 
-🔌 Hardware Architecture
+ Hardware Architecture
 
 [AD8232 ECG Sensor] --analog--> [DSP Board] --SPI--> [Raspberry Pi 5] --HDMI--> [7" Touchscreen]
 
@@ -71,11 +71,11 @@ Run the visualization app
 
 python3 main.py
 
-📷 Screenshots
+ Screenshots
 
 ![Screenshot 2025-05-22 142011](https://github.com/user-attachments/assets/e8ac7e17-7887-4063-9346-f2b9abb326c3)
 
-🧪 Model Details
+ Model Details
 
 Type:  CNN 
 ![2361 (1)](https://github.com/user-attachments/assets/197865c4-dfb8-4e10-a2d4-709cef086e42)
@@ -84,16 +84,16 @@ Trained on: MIT-BIH dataset
 
 Function: Detects arrhythmias and QRS intervals
 
-👨‍💻 Team
+ Team
 
 -Saifeddine Brahmi
 -Yassine Bouzaiene
 -Taher Bouhlel
 
-Supervised by Mme Chiraz Zribi
-ENSI Tunisia – Class of 2025
+Supervised by Prof. Dr Chiraz Zribi and Shanon Technologies .
+ENSI Tunisia – Class of 2025 
 
-📄 License
+ License
 This project is licensed under the MIT License.
 
 
